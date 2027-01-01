@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.orbylis.Porthole</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Porthole</name>
+  <summary>Use another computer from this one</summary>
+  <description>
+    <p>
+      Porthole shows another computer's screen in a window and sends it your keyboard and mouse. It finds the computers
+      on your tailnet that accept RDP or VNC connections, and you can add others by their address.
+    </p>
+    <p>
+      Orbylis computers with Remote Control turned on, and computers running TailRemote, are shown in high quality:
+      hardware-decoded video with sound and, between Orbylis computers, a screen made to the size of the window and HDR
+      where the screen here shows it.
+    </p>
+    <p>
+      If you allow it, an AI agent or a script can see and control the computer you connect it to. It is off until you
+      turn it on, and the window says when an agent is at work.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.orbylis.Porthole.desktop</launchable>
+  <developer id="org.orbylis">
+    <name>Orbylis Desktop</name>
+  </developer>
+  <url type="homepage">https://github.com/orbylis/orbylis-porthole</url>
+  <url type="bugtracker">https://github.com/orbylis/issues/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="27.0" date="2026-12-31">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

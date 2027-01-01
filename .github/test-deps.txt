@@ -1,0 +1,23 @@
+# This is a Flatpak app, with no spec to take its build dependencies from
+pkgconfig(glib-2.0)
+pkgconfig(gio-unix-2.0)
+pkgconfig(json-glib-1.0)
+pkgconfig(gtk4)
+pkgconfig(gtk4-wayland)
+pkgconfig(granite-9)
+pkgconfig(libsecret-1)
+pkgconfig(libsoup-3.0)
+pkgconfig(wayland-client)
+pkgconfig(wayland-protocols)
+pkgconfig(freerdp3)
+pkgconfig(freerdp-client3)
+pkgconfig(winpr3)
+pkgconfig(libvncclient)
+pkgconfig(libvncserver)
+pkgconfig(gstreamer-1.0)
+pkgconfig(gstreamer-sdp-1.0)
+pkgconfig(gstreamer-video-1.0)
+pkgconfig(gstreamer-webrtc-1.0)
+/usr/bin/wayland-scanner
+# The window test's stand-in host
+openssl

@@ -1,0 +1,38 @@
+# The Store build adds a first module that unpacks Fedora's FreeRDP and libvncserver into /app
+# (flatpak-remote: apps/rpm-bundles/org.orbylis.Porthole.*). build-flatpak.sh does the same here.
+app-id: org.orbylis.Porthole
+runtime: org.orbylis.Platform
+runtime-version: '27.0'
+sdk: org.orbylis.Sdk
+command: org.orbylis.Porthole
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  # The computers being controlled
+  - --share=network
+  # Which computers are on the tailnet
+  - --talk-name=org.orbylis.tailscale
+  # Computers paired with this account: asking for a way to one, and the sockets that are that way
+  - --talk-name=org.orbylis.Pairing1
+  - --filesystem=xdg-run/orbylis-pairing
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/vala
+
+modules:
+  - name: porthole
+    buildsystem: meson
+    run-tests: false
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - .flatpak-builder
+          - build
+          - build-flatpak

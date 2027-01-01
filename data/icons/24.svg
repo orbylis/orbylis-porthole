@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later; SPDX-FileCopyrightText: 2026 Orbylis Desktop. From generate.py -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<defs>
+<linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff394" stop-opacity="1"/><stop offset="0.25" stop-color="#ffe16b" stop-opacity="1"/><stop offset="0.65" stop-color="#f9c440" stop-opacity="1"/><stop offset="1" stop-color="#d48e15" stop-opacity="1"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ad5f00" stop-opacity="1"/><stop offset="1" stop-color="#ffe16b" stop-opacity="1"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d52bf" stop-opacity="1"/><stop offset="0.55" stop-color="#3689e6" stop-opacity="1"/><stop offset="1" stop-color="#8cd5ff" stop-opacity="1"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.12" stop-color="#fff" stop-opacity="0.24"/><stop offset="0.9" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0.6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="left" cx="1" cy="0.5" r="1"><stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/></radialGradient>
+<radialGradient id="right" cx="0" cy="0.5" r="1"><stop offset="0" stop-opacity="0.6"/><stop offset="0.5" stop-opacity="0"/></radialGradient>
+<clipPath id="glass"><circle cx="12" cy="12" r="6.5"/></clipPath>
+</defs>
+<g opacity="0.6"><rect x="5.83" y="20.7" width="12.35" height="2" fill="url(#floor)"/><rect x="4.83" y="20.7" width="1" height="2" fill="url(#left)"/><rect x="18.18" y="20.7" width="1" height="2" fill="url(#right)"/></g>
+<circle cx="12" cy="12" r="9.5" fill="url(#brass)"/>
+<circle cx="12" cy="12" r="9.5" fill="none" stroke="#804b00" stroke-opacity="0.8"/>
+<circle cx="12" cy="12" r="8.5" fill="none" stroke="url(#edge)"/>
+<circle cx="12" cy="12" r="7.5" fill="url(#bevel)"/>
+<g clip-path="url(#glass)">
+<rect x="5.5" y="5.5" width="13.0" height="13.0" fill="url(#sky)"/>
+<path d="M5.5 14.93C8.1 12.32 10.38 12.65 12.65 14.6S16.55 13.3 18.5 13.62V18.5H5.5Z" fill="#43d6b5"/>
+<path d="M5.5 16.88C8.43 14.93 11.35 15.25 13.95 16.68S17.2 16.03 18.5 15.57V18.5H5.5Z" fill="#0e9a83"/>
+<path d="M10.5 8.5V16.5L12.5 14.6L13.8 17.3L15.6 16.4L14.3 13.8H17Z" transform="translate(0 1)" fill="#000" opacity="0.15"/>
+<path d="M10.5 8.5V16.5L12.5 14.6L13.8 17.3L15.6 16.4L14.3 13.8H17Z" fill="#fff" stroke="#273445" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<circle cx="12" cy="12" r="6.5" fill="none" stroke="#002e99" stroke-opacity="0.6"/>
+</svg>

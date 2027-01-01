@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.orbylis.Porthole
+Exec=@bindir@/org.orbylis.Porthole --gapplication-service

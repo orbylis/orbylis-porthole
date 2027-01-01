@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Porthole
+GenericName=Remote Control
+Comment=Use another computer from this one
+Keywords=remote;desktop;control;vnc;rdp;tailscale;screen;
+Exec=org.orbylis.Porthole %u
+Icon=org.orbylis.Porthole
+Terminal=false
+Type=Application
+Categories=GTK;Network;RemoteAccess;
+MimeType=x-scheme-handler/rdp;x-scheme-handler/vnc;
+StartupNotify=true
