@@ -18,7 +18,8 @@ finish-args:
   - --talk-name=org.orbylis.tailscale
   # Computers paired with this account: asking for a way to one, and the sockets that are that way
   - --talk-name=org.orbylis.Pairing1
-  - --filesystem=xdg-run/orbylis-pairing
+  # :create, as the folder is only made when the first channel is opened, which is after the app has started
+  - --filesystem=xdg-run/orbylis-pairing:create
 
 cleanup:
   - /include
