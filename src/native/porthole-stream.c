@@ -578,6 +578,8 @@ on_word (gpointer data)
     quit (report->self, PORTHOLE_END_FAILED, "That computer was locked");
   else if (strcmp (report->text, "session-replaced") == 0)
     quit (report->self, PORTHOLE_END_FAILED, "Someone else connected to that computer");
+  else if (strcmp (report->text, "session-taken-back") == 0)
+    quit (report->self, PORTHOLE_END_FAILED, "Someone used that computer, so it ended the connection");
   return G_SOURCE_REMOVE;
 }
 

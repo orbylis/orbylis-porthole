@@ -11,6 +11,8 @@ namespace Porthole {
         public Endpoint endpoint { get; construct; }
         public Store store { get; construct; }
         public RemoteView view { get; private set; }
+        public FullscreenBar fullscreen_bar { get; private set; }
+        private bool full_screen = false;
         public bool connected { get; private set; default = false; }
         /* Why there is no connection yet: "needs_person", "failed" or "" */
         public string blocked { get; private set; default = ""; }
@@ -85,9 +87,46 @@ namespace Porthole {
             agent_banner.append (stop);
             store.notify["agents"].connect (on_agents);
 
+            fullscreen_bar = new FullscreenBar (device.name);
             var overlay = new Gtk.Overlay () { child = stack };
+            overlay.add_overlay (fullscreen_bar.hint);
+            overlay.add_overlay (fullscreen_bar.bar);
             overlay.add_overlay (agent_banner);
             append (overlay);
+
+            /* Seen on the way past: the picture still gets the pointer */
+            var pointer = new Gtk.EventControllerMotion () { propagation_phase = Gtk.PropagationPhase.CAPTURE };
+            pointer.motion.connect ((x, y) => {
+                fullscreen_bar.offset = panel_offset ();
+                fullscreen_bar.pointer (y);
+            });
+            overlay.add_controller (pointer);
+        }
+
+        public void set_full_screen (bool value) {
+            full_screen = value;
+            update_fullscreen_bar ();
+        }
+
+        private void update_fullscreen_bar () {
+            fullscreen_bar.offset = panel_offset ();
+            fullscreen_bar.set_active (full_screen && connected);
+        }
+
+        /* Where the other computer's panel ends in this window, so the bar does not cover its indicators: only another
+         * Orbylis computer, paired or serving video to its users, is known to have one */
+        private int panel_offset () {
+            if (device.peer == "" && (endpoint.protocol != Protocol.STREAM || !host.password)) {
+                return 0;
+            }
+            int width, height;
+            view.get_remote_size (out width, out height);
+            if (width <= 0 || height <= 0 || view.get_height () <= 0) {
+                return 0;
+            }
+            var shown = double.min ((double) view.get_width () / width, (double) view.get_height () / height);
+            var above = (view.get_height () - height * shown) / 2;
+            return (int) Math.round (above + FullscreenBar.PANEL_HEIGHT * monitor_scale () * shown);
         }
 
         public void agent_acting () {
@@ -170,6 +209,7 @@ namespace Porthole {
             session.connected.connect (() => {
                 connected = true;
                 stack.visible_child_name = "screen";
+                update_fullscreen_bar ();
                 view.grab_focus ();
                 if (remember && password != null) {
                     Secrets.save.begin (key (), password);
@@ -265,6 +305,7 @@ namespace Porthole {
             var was_connected = connected;
             connected = false;
             view.detach ();
+            update_fullscreen_bar ();
 
             switch (reason) {
                 case End.PASSWORD:

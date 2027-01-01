@@ -178,6 +178,9 @@ namespace Porthole {
 
             notify["fullscreened"].connect (() => {
                 header.visible = !fullscreened;
+                if (connection != null) {
+                    connection.set_full_screen (fullscreened);
+                }
             });
             close_request.connect (() => {
                 discovery.stop ();
@@ -253,6 +256,7 @@ namespace Porthole {
             stack.add_named (connection, "connection");
             stack.visible_child = connection;
             back.visible = fullscreen_button.visible = true;
+            connection.set_full_screen (fullscreened);
             add.visible = refresh.visible = false;
             title = device.name;
             connection.open.begin ();
@@ -269,6 +273,8 @@ namespace Porthole {
             ((SimpleAction) lookup_action ("screen")).set_state (new Variant.string (current));
             screen_button.menu_model = menu;
             screen_button.visible = displays.length > 1;
+            connection.fullscreen_bar.screens.menu_model = menu;
+            connection.fullscreen_bar.screens.visible = displays.length > 1;
         }
 
         public void disconnect_now () {
@@ -286,6 +292,7 @@ namespace Porthole {
             screen_button.visible = false;
             if (connection != null) {
                 connection.close ();
+                connection.fullscreen_bar.close ();
                 stack.remove (connection);
                 connection = null;
                 /* A picture of the other screen is not left behind */

@@ -54,6 +54,7 @@ program_sources = files(
     'Device.vala',
     'Dialogs.vala',
     'Discovery.vala',
+    'FullscreenBar.vala',
     'MainWindow.vala',
     'Orbylis.vala',
     'RemoteView.vala',

@@ -361,12 +361,34 @@ void run_app (string folder, string helper) throws Error {
     }, "the picture");
     use_view (view);
     wait_for (() => server.got ("key 71\n") && server.got ("key ffe1\n") && server.got ("pointer "), "the input");
+    window.activate_action ("fullscreen", null);
+    var bar = page.fullscreen_bar;
+    /* As the window does when the display server grants it, which a test display with no window manager never does */
+    page.set_full_screen (true);
+    /* The keys are said, and the bar comes down only for a pointer that rests at the top */
+    assert (bar.hint.visible && bar.hint.reveal_child && !bar.bar.reveal_child);
+    bar.pointer (0);
+    bar.pointer (200);
+    settle ();
+    assert (!bar.bar.reveal_child);
+    bar.pointer (0);
+    bar.pointer (0);
+    wait_for (() => bar.bar.reveal_child, "the bar");
+    bar.pointer (20);
+    assert (bar.bar.reveal_child);
+    bar.pointer (400);
+    assert (!bar.bar.reveal_child);
+    bar.pin.active = true;
+    bar.pointer (400);
+    assert (bar.bar.reveal_child);
+    wait_for (() => !bar.hint.reveal_child, "the hint to go");
+    window.activate_action ("fullscreen", null);
+    page.set_full_screen (false);
+    assert (!bar.bar.visible && !bar.hint.visible);
+    bar.pointer (0);
+
     server.stop ();
     window.activate_action ("statistics", null);
-    window.activate_action ("fullscreen", null);
-    settle ();
-    window.activate_action ("fullscreen", null);
-
     /* The server has gone: back to the list */
     printerr ("# The server has gone: back to the list\n");
     wait_for (() => window.current == null, "the list after the server left");
